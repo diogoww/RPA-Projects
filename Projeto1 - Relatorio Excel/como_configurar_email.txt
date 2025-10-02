@@ -1,0 +1,34 @@
+Como configurar o REMETENTE e o DESTINATÁRIO (bem simples!)
+
+1) Se você usa Outlook no Windows:
+- Abra o Outlook e deixe sua conta já logada.
+- No script, basta informar o DESTINATÁRIO (quem recebe):
+  Exemplo: python automacao.py --transport outlook --preview --to email@destino.com
+- Pronto! O Outlook monta o e-mail, sem pedir senha no script.
+
+2) Se você quer usar SMTP (Gmail, Outlook.com, etc.):
+- Você precisa de 4 coisas: SERVIDOR, PORTA, SEU E-MAIL (remetente) e SENHA (ou App Password).
+- Dica: No Gmail, ative a verificação em 2 etapas e crie um App Password.
+
+Faça de forma fácil com um arquivo .env:
+- Crie um arquivo chamado .env na mesma pasta do automacao.py, com isto dentro:
+  SMTP_SERVER=smtp.gmail.com
+  SMTP_PORT=587
+  SMTP_SECURITY=starttls
+  SMTP_USER=seuemail@gmail.com
+  SMTP_PASSWORD=SUA_SENHA_OU_APP_PASSWORD
+  EMAIL_TO=destino@exemplo.com
+  EMAIL_SUBJECT=Relatório de Vendas
+  EMAIL_BODY=Olá,\n\nSegue em anexo o relatório.\nGerado automaticamente via Python RPA. \nAtenciosamente,\nSeu Nome
+
+- Depois, rode um comando curtinho:
+  python automacao.py --executar
+
+O que é REMETENTE e DESTINATÁRIO?
+- REMETENTE: é o e-mail que envia (ex.: seuemail@gmail.com). No SMTP é o SMTP_USER.
+- DESTINATÁRIO: é quem vai receber (ex.: destino@exemplo.com). No .env é o EMAIL_TO.
+
+Não funcionou?
+- Confira usuário/senha, servidor e porta.
+- Gmail/Outlook podem exigir App Password (senha especial).
+- Se nada der certo, o script cria um arquivo preview_email.eml: é um e-mail prontinho para você abrir e enviar manualmente.
